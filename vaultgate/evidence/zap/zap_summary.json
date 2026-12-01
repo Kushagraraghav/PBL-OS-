@@ -1,0 +1,97 @@
+{
+  "before": {
+    "counts": {
+      "High": 2,
+      "Medium": 3,
+      "Low": 5,
+      "Informational": 2
+    },
+    "alerts": [
+      {
+        "name": "Cross Site Scripting (DOM Based)",
+        "risk": "High",
+        "instances": "1"
+      },
+      {
+        "name": "Cross Site Scripting (Reflected)",
+        "risk": "High",
+        "instances": "1"
+      },
+      {
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "risk": "Medium",
+        "instances": "Systemic"
+      },
+      {
+        "name": "Cross-Domain Misconfiguration",
+        "risk": "Medium",
+        "instances": "Systemic"
+      },
+      {
+        "name": "Missing Anti-clickjacking Header",
+        "risk": "Medium",
+        "instances": "Systemic"
+      },
+      {
+        "name": "Cookie No HttpOnly Flag",
+        "risk": "Low",
+        "instances": "4"
+      },
+      {
+        "name": "Cookie without SameSite Attribute",
+        "risk": "Low",
+        "instances": "4"
+      },
+      {
+        "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+        "risk": "Low",
+        "instances": "Systemic"
+      },
+      {
+        "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+        "risk": "Low",
+        "instances": "Systemic"
+      },
+      {
+        "name": "X-Content-Type-Options Header Missing",
+        "risk": "Low",
+        "instances": "Systemic"
+      },
+      {
+        "name": "Authentication Request Identified",
+        "risk": "Informational",
+        "instances": "2"
+      },
+      {
+        "name": "Information Disclosure - Sensitive Information in URL",
+        "risk": "Informational",
+        "instances": "Systemic"
+      }
+    ]
+  },
+  "after": {
+    "counts": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 1,
+      "Informational": 2
+    },
+    "alerts": [
+      {
+        "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+        "risk": "Low",
+        "instances": "Systemic"
+      },
+      {
+        "name": "Authentication Request Identified",
+        "risk": "Informational",
+        "instances": "2"
+      },
+      {
+        "name": "Information Disclosure - Sensitive Information in URL",
+        "risk": "Informational",
+        "instances": "Systemic"
+      }
+    ]
+  }
+}

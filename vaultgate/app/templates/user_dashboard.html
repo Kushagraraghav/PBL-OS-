@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard — VaultGate{% endblock %}
+{% block content %}
+<div class="dashboard-header">
+  <div>
+    <h1>Protected User Dashboard</h1>
+    <p class="muted">Welcome, <strong>{{ user.username }}</strong>. Showing only workspace records owned by your account (IDOR-protected).</p>
+  </div>
+  <div class="header-actions">
+    <a href="/admin" class="btn btn-warning">Test Admin Route (/admin)</a>
+  </div>
+</div>
+
+<div class="grid-two">
+  <section class="card">
+    <h2>Create Security Note</h2>
+    <div id="note-alert" class="alert hidden" role="alert"></div>
+    <form id="create-note-form" class="form-stack">
+      <div class="form-group">
+        <label for="note-title">Title</label>
+        <input id="note-title" name="title" type="text" placeholder="e.g. Firewall Rule Review" required>
+      </div>
+      <div class="form-group">
+        <label for="note-classification">Classification</label>
+        <select id="note-classification" name="classification">
+          <option value="Internal">Internal</option>
+          <option value="Confidential">Confidential</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="note-content">Details</label>
+        <textarea id="note-content" name="content" rows="3" placeholder="Describe the security observation..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Save Protected Note</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="section-row">
+      <h2>My Workspace Records ({{ resources | length }})</h2>
+      <form method="get" action="/dashboard" class="search-inline">
+        <input type="text" name="q" value="{{ search_query }}" placeholder="Search notes safely...">
+        <button type="submit" class="btn btn-outline btn-sm">Search</button>
+      </form>
+    </div>
+
+    {% if resources %}
+      <div class="notes-list">
+        {% for item in resources %}
+          <article class="note-item">
+            <div class="note-top">
+              <strong>{{ item.title }}</strong>
+              <span class="tag tag-{{ item.classification | lower }}">{{ item.classification }}</span>
+            </div>
+            <p class="note-body">{{ item.content }}</p>
+            <div class="note-meta">
+              <span>Record #{{ item.id }} &middot; {{ item.created_at }}</span>
+              <button type="button" class="btn-link-danger delete-note-btn" data-id="{{ item.id }}">Delete</button>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No workspace notes matched your query.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

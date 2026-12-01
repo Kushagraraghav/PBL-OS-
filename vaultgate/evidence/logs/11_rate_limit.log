@@ -1,0 +1,6 @@
+Attempt #1: HTTP 401 | Retry-After=- | {"detail":"Invalid username or password."}
+Attempt #2: HTTP 401 | Retry-After=- | {"detail":"Invalid username or password."}
+Attempt #3: HTTP 401 | Retry-After=- | {"detail":"Invalid username or password."}
+Attempt #4: HTTP 401 | Retry-After=- | {"detail":"Invalid username or password."}
+Attempt #5: HTTP 401 | Retry-After=- | {"detail":"Invalid username or password."}
+Attempt #6: HTTP 429 | Retry-After=59 | {"detail":"Too many login attempts. Retry after 59 seconds."}

@@ -1,0 +1,18 @@
+ * Serving Flask app 'main'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:8017
+Press CTRL+C to quit
+127.0.0.1 - - [28/Nov/2026 18:05:48] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 18:05:48] "POST /api/auth/register HTTP/1.1" 422 -
+127.0.0.1 - - [28/Nov/2026 18:05:48] "POST /api/auth/register HTTP/1.1" 422 -
+127.0.0.1 - - [28/Nov/2026 18:05:48] "POST /api/auth/register HTTP/1.1" 422 -
+127.0.0.1 - - [28/Nov/2026 18:05:49] "POST /api/auth/login HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 18:05:49] "POST /api/auth/login HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 18:05:49] "POST /api/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 18:05:49] "GET /api/resources?q='+OR+'1'%3D'1 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 18:05:49] "GET /api/admin/users HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 18:05:49] "GET /api/me HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 18:05:49] "GET /api/admin/users HTTP/1.1" 403 -
+127.0.0.1 - - [28/Nov/2026 18:05:49] "GET /api/resources/3 HTTP/1.1" 403 -
+127.0.0.1 - - [28/Nov/2026 18:05:49] "POST /api/auth/logout HTTP/1.1" 200 -

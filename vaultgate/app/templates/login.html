@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Login — VaultGate{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="card auth-card">
+    <div class="card-header">
+      <h1>Sign In to VaultGate</h1>
+      <p class="muted">Authenticated access with bcrypt verification, HS256 JWT sessions, and sliding-window rate limiting.</p>
+      {% if notice %}
+        <div class="alert alert-error">
+          {% if is_hardened %}
+            {{ notice }}
+          {% else %}
+            {{ notice | safe }}
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div id="auth-alert" class="alert hidden" role="alert"></div>
+
+    <form id="login-form" class="form-stack" novalidate>
+      <div class="form-group">
+        <label for="login-username">Username</label>
+        <input id="login-username" name="username" type="text" autocomplete="username" placeholder="e.g. alice_user" required>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Authenticate &amp; Enter Dashboard</button>
+    </form>
+
+    <div class="auth-footer">
+      <span>Need a standard user account? <a href="/register">Create an account</a></span>
+    </div>
+  </section>
+
+  <aside class="card info-card">
+    <h2>Security Architecture Controls</h2>
+    <ul class="check-list">
+      <li><strong>Password Hashing:</strong> Salted bcrypt (cost factor 12); zero plaintext storage.</li>
+      <li><strong>RBAC Enforcement:</strong> Role verified server-side on every <code>/admin</code> and <code>/api/admin/*</code> request.</li>
+      <li><strong>SQL Injection Defense:</strong> Parameterized SQLite queries across login, registration, and search.</li>
+      <li><strong>Rate Limiting:</strong> Maximum 5 attempts per 60s window on authentication endpoints.</li>
+      <li><strong>Session Security:</strong> Signed JWT in <code>HttpOnly</code>, <code>SameSite=Lax</code> cookies with <code>jti</code> revocation.</li>
+    </ul>
+    <div class="demo-box">
+      <div class="demo-title">Lab Dummy Accounts (Local Testing Only)</div>
+      <div class="demo-row"><code>alice_user</code> / <code>AliceDemo!2026</code> <span class="role-badge role-user">USER</span></div>
+      <div class="demo-row"><code>bob_admin</code> / <code>AdminDemo!2026</code> <span class="role-badge role-admin">ADMIN</span></div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

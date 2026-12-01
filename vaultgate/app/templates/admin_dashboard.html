@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Admin Console — VaultGate{% endblock %}
+{% block content %}
+<div class="dashboard-header">
+  <div>
+    <h1>Admin Control Console</h1>
+    <p class="muted">Restricted to <strong>ADMIN</strong> role. Viewing system accounts and real-time security audit telemetry.</p>
+  </div>
+  <span class="role-badge role-admin">RBAC VERIFIED: ADMIN</span>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Registered Accounts</div>
+    <div class="stat-value">{{ stats.total_users }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Protected Notes</div>
+    <div class="stat-value">{{ stats.total_resources }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Blocked / Denied Events</div>
+    <div class="stat-value stat-warn">{{ stats.security_blocks }}</div>
+  </div>
+</div>
+
+<section class="card table-card">
+  <h2>User Directory (Password Hashes Masked from API &amp; UI)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td><code>{{ u.username }}</code></td>
+          <td>{{ u.email }}</td>
+          <td><span class="role-badge role-{{ u.role }}">{{ u.role | upper }}</span></td>
+          <td>{% if u.is_active %}Active{% else %}Disabled{% endif %}</td>
+          <td>{{ u.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card table-card">
+  <h2>Security Audit Log (Latest 25 Events)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Actor</th>
+          <th>Role</th>
+          <th>Action</th>
+          <th>Target</th>
+          <th>Status</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td class="nowrap">{{ log.timestamp }}</td>
+          <td><code>{{ log.actor_username }}</code></td>
+          <td>{{ log.actor_role }}</td>
+          <td><code>{{ log.action }}</code></td>
+          <td><code>{{ log.target }}</code></td>
+          <td><span class="status-pill status-{{ log.status | lower }}">{{ log.status }}</span></td>
+          <td>{{ log.details }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

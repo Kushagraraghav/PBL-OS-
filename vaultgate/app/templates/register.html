@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Register — VaultGate{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="card auth-card">
+    <div class="card-header">
+      <h1>Create VaultGate Account</h1>
+      <p class="muted">New accounts are strictly provisioned with the <code>user</code> role (least privilege).</p>
+    </div>
+
+    <div id="register-alert" class="alert hidden" role="alert"></div>
+
+    <form id="register-form" class="form-stack" novalidate>
+      <div class="form-group">
+        <label for="reg-username">Username</label>
+        <input id="reg-username" name="username" type="text" placeholder="3-24 chars (letters, numbers, _)" required>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email">Email Address</label>
+        <input id="reg-email" name="email" type="email" placeholder="name@example.test" required>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Strong Password</label>
+        <input id="reg-password" name="password" type="password" placeholder="Min 8 chars, upper, lower, digit, symbol" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Register Account</button>
+    </form>
+
+    <div class="auth-footer">
+      <span>Already registered? <a href="/login">Back to Sign In</a></span>
+    </div>
+  </section>
+
+  <aside class="card info-card">
+    <h2>Input Validation Policy</h2>
+    <ul class="check-list">
+      <li><strong>Username:</strong> Regex <code>^[a-zA-Z0-9_]{3,24}$</code> blocks SQLi/HTML characters.</li>
+      <li><strong>Password Policy:</strong> Requires &ge; 8 characters with uppercase, lowercase, digit, and symbol.</li>
+      <li><strong>Mass-Assignment Block:</strong> Extra JSON fields such as <code>"role": "admin"</code> are rejected with HTTP <code>422</code>.</li>
+      <li><strong>XSS Mitigation:</strong> Script/HTML tags are rejected at schema validation and auto-escaped on render.</li>
+    </ul>
+  </aside>
+</div>
+{% endblock %}

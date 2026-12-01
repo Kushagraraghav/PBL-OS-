@@ -1,0 +1,5 @@
+[Login SQLi Payload: "' OR '1'='1"] -> HTTP 401 | {"detail":"Invalid username or password."}
+
+[Login UNION SQLi Payload] -> HTTP 401 | {"detail":"Invalid username or password."}
+
+[Search SQLi ?q=' OR '1'='1] -> HTTP 200 | {"items":[]}

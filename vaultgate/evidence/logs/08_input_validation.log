@@ -1,0 +1,30 @@
+[Mass-Assignment (role='admin')] -> HTTP 422
+{
+  "detail": "Input validation failed.",
+  "errors": [
+    {
+      "field": "role",
+      "message": "Extra inputs are not permitted"
+    }
+  ]
+}
+[Weak Password] -> HTTP 422
+{
+  "detail": "Input validation failed.",
+  "errors": [
+    {
+      "field": "password",
+      "message": "String should have at least 8 characters"
+    }
+  ]
+}
+[SQLi Characters in Username] -> HTTP 422
+{
+  "detail": "Input validation failed.",
+  "errors": [
+    {
+      "field": "username",
+      "message": "Value error, Username must be 3-24 characters using letters, numbers, or underscores only."
+    }
+  ]
+}

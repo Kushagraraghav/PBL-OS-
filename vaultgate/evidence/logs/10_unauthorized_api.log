@@ -1,0 +1,7 @@
+[1. No Token -> GET /api/admin/users]          HTTP 401 | {"detail":"Authentication credentials were not provided."}
+
+[2. Tampered JWT -> GET /api/me]              HTTP 401 | {"detail":"Invalid authentication token."}
+
+[3. Normal User -> GET /api/admin/users]      HTTP 403 | {"detail":"Access denied: Admin role required."}
+
+[4. IDOR Cross-User -> GET /api/resources/3]  HTTP 403 | {"detail":"Access denied: Not resource owner."}

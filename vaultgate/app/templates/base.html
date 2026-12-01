@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}VaultGate — Secure Access Portal{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">VG</span>
+        <div>
+          <div class="brand-title">VaultGate</div>
+          <div class="brand-sub">RBAC &amp; Application Security Portal</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        {% if is_hardened %}
+          <span class="mode-pill mode-hardened">Mode: Hardened</span>
+        {% else %}
+          <span class="mode-pill mode-baseline">Mode: Baseline Audit</span>
+        {% endif %}
+        {% if user %}
+          <span class="user-chip">
+            {{ user.username }}
+            <span class="role-badge role-{{ user.role }}">{{ user.role | upper }}</span>
+          </span>
+          <a href="/dashboard" class="nav-link">User Dashboard</a>
+          <a href="/admin" class="nav-link">Admin Console</a>
+          <a href="/logout" class="btn btn-outline btn-sm">Logout</a>
+        {% else %}
+          <a href="/login" class="nav-link">Login</a>
+          <a href="/register" class="btn btn-primary btn-sm">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>CSSF4017P Track D — Local Security Lab Environment (Dummy Data Only)</span>
+      <span>Auth: bcrypt (cost 12) + HS256 JWT + RBAC</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
